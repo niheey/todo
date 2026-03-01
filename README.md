@@ -31,16 +31,49 @@ pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next 
   - https://github.com/niheey/todo/blob/main/tsconfig.json
 - .gitignore の設定
   - AIに聞く
-
-## .vscode/settings.json の設定
-
-## next.config.js の設定
-
-reactStrictMode: true の確認。
+- .vscode/settings.json の設定
+  - https://github.com/niheey/todo/blob/main/.vscode/settings.json
+- next.config.js の設定
+  - reactStrictMode: true の確認。
 
 ## node周りの設定
 
 .node-version / .nvmrc を使ったバージョンの固定
+
+# 初期構築で行うこと
+
+## どのファイルからでもいいので以下のstyleを忘れずに
+
+https://github.com/niheey/todo/blob/main/src/global.css
+
+- 半角英数がtableを突き破るのを防ぐ
+
+## ログイン & CRAD & 検索 & ページネーション のお手本実装をする
+
+ログイン機能付きブログでいい
+
+- schemaファイル、apiファイル
+  - post, userのファイルを分けて管理できるようにする
+- 認証
+  - ログイン時のtokenはAuth.jsに任せるかJWT方式で行う。
+- CRAD
+  - Create
+    - authChack忘れずに
+    - createdAt, updatedAt はISO形式で入れる
+  - Read
+    - getAll なのか search なのか getById なのか意識したメソッドを作る。
+    - DB操作は1回（N+1）
+  - Update
+    - authChack忘れずに
+    - 自分の記事だけ更新できる
+    - updatedAt はISO形式で入れる
+    - DB操作は1回（N+1）
+  - Delete
+    - authChack忘れずに
+    - 自分の記事だけ削除できる
+    - DB操作は1回（N+1）
+
+## リファクタ
 
 # 初期構築が終わったら
 

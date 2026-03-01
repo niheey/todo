@@ -39,6 +39,14 @@ pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next 
 - next.config.js の設定
   - https://github.com/niheey/todo/blob/main/next.config.mjs
 
+## 安全に開発するための設定
+
+```
+pnpm add server-only
+```
+
+インストール後、DB操作するファイルには `import 'server-only';` をつけて不用意なimportをさせない。
+
 ## node周りの設定
 
 .node-version / .nvmrc を使ったバージョンの固定
@@ -53,7 +61,7 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 ## ログイン & CRAD & 検索 & ページネーション のお手本実装をする
 
-ログイン機能付きブログでいい
+ログイン機能付きブログを作る。
 
 - フォルダ構成
   - post, userのファイルを分けて管理できるようにする
@@ -63,32 +71,39 @@ https://github.com/niheey/todo/blob/main/src/global.css
   - ログイン時のtokenはAuth.jsに任せるかJWT方式で行う。
     - algorithm は明記する。攻撃の対象になりうるらしい。
   - middleware層で未ログイン時には新規作成画面、編集画面にはアクセスさせない
+  - DB操作を行うファイル、関数には `import 'server-only';` をつける
   - UI: ログイン時にヘッダーにユーザー名を表示。ログアウトでは表示しない
-    - 取得したユーザー情報がstateに即時反映されるかの確認
+    - 取得したユーザー情報がstateに即時反映されるかの確認）
+  - UI: server action は `actions.ts` に書き出し `"use server"` をつける
 - CRAD
   - Create
     - authChack忘れずに
     - title, contents, authorId, createdAt, updatedAtを入れる
     - createdAt, updatedAt はISO形式で入れる
     - UI: title, contents 未入力で送信するとエラーが表示される（zodを使う）
+    - 一覧に遷移した時に更新が反映されているか？
   - Read
     - getAll なのか search なのか getById なのか意識したメソッドを作る。
     - DB操作は1回（N+1）
     - response には author.password を含めないように配慮
     - UI: authorも表示される
   - Update
-    - response には author.password を含めないように配慮
     - authChack忘れずに
+    - response には author.password を含めないように配慮
     - 自分の記事だけ更新できる
+      - APIに直接リクエストがあった場合は曖昧なエラーを返す。
     - updatedAt はISO形式で入れる
     - DB操作は1回（N+1）
-    - UI: title, contents 未入力で送信するとエラーが表示される（zodを使う）
+    - UI: title, contents 未入力で送信するとエラーが表示される（zodを使う））
+    - 一覧、詳細画面に遷移した時に更新が反映されているか？
   - Delete
     - authChack忘れずに
-    - 自分の記事だけ削除できる
+    - 自分の記事だけ削除できる。
+      - APIに直接リクエストがあった場合は曖昧なエラーを返す。
     - 物理削除でいい
       - 論理削除するぐらいなら削除済み記事tableを用意する
     - DB操作は1回（N+1）
+    - 一覧に遷移した時に更新が反映されているか？詳細画面に遷移した時に404になるか？
   - 検索
     - フリーワード検索でいい
     - 検索結果の件数を表示。
@@ -98,7 +113,17 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 ## レビュー観点
 
-- DBに日時が入る時はISO形式になっているか？
+- [ ] ログイン時、未ログイン時にmiddlewareでの制御はできているか？
+- [ ] 上記CRAD処理の基本が守られているか？
+  - [ ] キャッシュの更新: revalidatePath を使って、更新後に最新のデータを取得し直す設定になっているか？
+- server only, use server, use client, が適切か？
+  - [ ] src/app/ のファイル（Page等）に 'use client' がついていないか？
+    - 基本は Server Component にし、動きが必要なパーツだけを components/ から呼び出すのが正解。
+  - [ ] DB操作を行う関数は `import 'server-only';` が記載された action.ts に書き出されているか？
+  - [ ] use client 内で直接 DB や外部 API（秘密鍵が必要なもの）を叩いていないか？
+    - それは use server（Server Actions）経由で行うべき。
+  - [ ] use server のファイルに、適切なバリデーション（Zod等）と authCheck が入っているか？
+    - Server Action は実質「公開 API エンドポイント」と同じなので、認証チェックは必須です。
 
 # 初期構築が終わったら
 

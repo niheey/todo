@@ -49,7 +49,8 @@ pnpm add server-only
 
 ## node周りの設定
 
-.node-version / .nvmrc を使ったバージョンの固定
+.node-version / .nvmrc を使ったバージョンの固定（要検討）
+＊package.jsonのpackageManagerと機能がかぶってそう
 
 # 初期構築で行うこと
 
@@ -113,17 +114,19 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 ## レビュー観点
 
-- [ ] ログイン時、未ログイン時にmiddlewareでの制御はできているか？
-- [ ] 上記CRAD処理の基本が守られているか？
-  - [ ] キャッシュの更新: revalidatePath を使って、更新後に最新のデータを取得し直す設定になっているか？
-- server only, use server, use client, が適切か？
-  - [ ] src/app/ のファイル（Page等）に 'use client' がついていないか？
+- 上記CRAD処理の基本が守られていること。
+  - [ ] 上記基本が守られている。
+  - [ ] ログイン時、未ログイン時にmiddlewareでの制御はできている。
+  - [ ] キャッシュの更新: revalidatePath を使って、更新後に最新のデータを取得し直す設定になっている。
+- server only, use server, use client, が適切に記載されていること。
+  - [ ] app/\*/page.tsx には 'use client' がついていないこと。
     - 基本は Server Component にし、動きが必要なパーツだけを components/ から呼び出すのが正解。
-  - [ ] DB操作を行う関数は `import 'server-only';` が記載された action.ts に書き出されているか？
-  - [ ] use client 内で直接 DB や外部 API（秘密鍵が必要なもの）を叩いていないか？
-    - それは use server（Server Actions）経由で行うべき。
-  - [ ] use server のファイルに、適切なバリデーション（Zod等）と authCheck が入っているか？
+  - [ ] component の場合、直接 DB や外部 API（秘密鍵が必要なもの）を叩いていないこと。
+    - それは Server Actions 経由で行うべき。
+    - 厳密には違うがルールが複雑になるので、Server Actions を経由するルールを徹底した方が良さそう（要検討）
+  - [ ] Server Actions のファイルに `'use server'` が記載されていること。authCheck、バリデーションがあること。
     - Server Action は実質「公開 API エンドポイント」と同じなので、認証チェックは必須です。
+  - [ ] DB操作を行う関数は `import 'server-only';` が記載されたファイルに書き出されていること。
 
 # 初期構築が終わったら
 

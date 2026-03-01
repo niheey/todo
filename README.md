@@ -57,7 +57,7 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 - フォルダ構成
   - post, userのファイルを分けて管理できるようにする
-    - schemaファイル、apiファイルなど
+    - schemaファイルも分ける、apiファイルも分ける。など
     - あとから分割は大変
 - 認証
   - ログイン時のtokenはAuth.jsに任せるかJWT方式で行う。
@@ -91,7 +91,7 @@ https://github.com/niheey/todo/blob/main/src/global.css
     - DB操作は1回（N+1）
   - 検索
     - フリーワード検索でいい
-    - 全体の件数表示。
+    - 検索結果の件数を表示。
     - 検索結果は5件ずつ、ページネーション付きで表示する。
     - ページネーションは [1][2][3] のような方式。
       - [前へ][次へ]の方式ではない

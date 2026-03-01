@@ -1,4 +1,6 @@
 {
+  // エディタに tsconfig の仕様に沿ってチェックさせるように促す
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     /* ターゲットとモジュール設定 */
     "target": "ESNext",

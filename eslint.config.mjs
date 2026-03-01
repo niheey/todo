@@ -6,9 +6,9 @@ import unusedImports from 'eslint-plugin-unused-imports';
 import ts from 'typescript-eslint';
 
 /** @type {import('eslint').Linter.Config[]} */
-export default [
+export default ts.config(
   {
-    ignores: ['**/.next/**', '**/node_modules/**'], 
+    ignores: ['**/.next/**', '**/node_modules/**'],
   },
 
   js.configs.recommended,
@@ -20,9 +20,9 @@ export default [
       '@next/next': nextPlugin,
       react: reactPlugin,
       'react-hooks': hooksPlugin,
-      'unused-imports': unusedImports, // 追加
+      'unused-imports': unusedImports,
     },
-    languageOptions: { // rules の外に出す
+    languageOptions: {
       parser: ts.parser,
       ecmaVersion: 'latest',
       sourceType: 'module',
@@ -48,7 +48,7 @@ export default [
           vars: 'all',
           varsIgnorePattern: '^_',
           args: 'after-used',
-           // 「_」から始まる引数を無視
+          // 「_」から始まる引数を無視
           argsIgnorePattern: '^_',
           // catch(_) 等を無視
           caughtErrorsIgnorePattern: '^_',
@@ -58,4 +58,4 @@ export default [
       ],
     },
   },
-];
+);

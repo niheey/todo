@@ -1,4 +1,23 @@
-# prettier, eslintの設定
+# 初期構築の前に行うこと
+
+## package.json の更新
+
+packageManager の固定と、必要scriptの登録
+
+```
+{
+  "packageManager": "pnpm@9.x.x",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit"
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+  }
+}
+```
+
+## 設定ファイルの作成＆更新
 
 ```
 pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-unused-imports typescript-eslint
@@ -8,5 +27,32 @@ pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next 
   - https://github.com/niheey/todo/blob/main/.prettierrc
 - eslint.config.mjs を以下に設定
   - https://github.com/niheey/todo/blob/main/eslint.config.mjs
+- tsconfig.json を以下に設定
+  - https://github.com/niheey/todo/blob/main/tsconfig.json
+- .gitignore の設定
+  - AIに聞く
 
-# tsconfig の設定
+## .vscode/settings.json の設定
+
+## next.config.js の設定
+
+reactStrictMode: true の確認。
+
+## node周りの設定
+
+.node-version / .nvmrc を使ったバージョンの固定
+
+# 初期構築が終わったら
+
+- .env を元に .env.example を作る
+- DBのseedファイルの準備
+- package.json の dependencies と devDependencies の使い分けが適切かをAIに確認
+- 不要なファイルの削除（npx create-next-app などで自動生成されたファイルの削除）
+- Readme.md の更新。以下の目次を目安に整理する
+  - 環境構築
+    - 初回準備
+      - cp .env.example .env を忘れずに書く
+    - 2回目以降（通常の開発）
+  - Tips
+    - DB更新時に反映する手順
+    - DBをブラウザで確認する方法

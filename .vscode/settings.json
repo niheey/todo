@@ -1,0 +1,36 @@
+{
+  // --- 基本のフォーマッタ設定 ---
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true, // 保存時に自動整形
+
+  // --- ESLintとの連携 ---
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit", // 保存時にESLintの自動修正を実行
+    "source.addMissingImports": "explicit" // 足りないインポートを自動補完
+  },
+
+  // --- 言語ごとの個別設定 ---
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+
+  // --- その他、開発効率を上げる設定 ---
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.wordWrap": "on",
+  "files.insertFinalNewline": true, // ファイルの末尾に改行を自動挿入
+  "files.trimTrailingWhitespace": true, // 行末の不要なスペースを削除
+
+  // Tailwind CSSなどを使っている場合は以下もおすすめ
+  "tailwindCSS.emmetCompletions": true,
+  "editor.inlineSuggest.enabled": true
+}

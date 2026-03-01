@@ -39,7 +39,7 @@ svg {
   height: auto; /* アスペクト比を維持 */
 }
 
-/* 4. 【最重要】半角英数の突き破り防止 (Table/Flex/Grid対応) */
+/* 4. 半角英数の突き破り防止 (Table/Flex/Grid対応) */
 table {
   table-layout: fixed; /* 列の幅を強制固定（中身に引きずられない） */
   width: 100%;

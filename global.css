@@ -1,0 +1,5 @@
+html,
+body {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}

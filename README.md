@@ -42,7 +42,7 @@ pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next 
 
 # 初期構築で行うこと
 
-## どのファイルからでもいいので以下のstyleを忘れずに
+## 以下のstyleを忘れずに
 
 https://github.com/niheey/todo/blob/main/src/global.css
 
@@ -52,28 +52,50 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 ログイン機能付きブログでいい
 
-- schemaファイル、apiファイル
+- フォルダ構成
   - post, userのファイルを分けて管理できるようにする
+    - schemaファイル、apiファイルなど
+    - あとから分割は大変
 - 認証
   - ログイン時のtokenはAuth.jsに任せるかJWT方式で行う。
+    - algorithm は明記する。攻撃の対象になりうるらしい。
+  - middleware層で未ログイン時には新規作成画面、編集画面にはアクセスさせない
+  - UI: ログイン時にヘッダーにユーザー名を表示。ログアウトでは表示しない
+    - 取得したユーザー情報がstateに即時反映されるかの確認
 - CRAD
   - Create
     - authChack忘れずに
+    - title, contents, authorId, createdAt, updatedAtを入れる
     - createdAt, updatedAt はISO形式で入れる
+    - UI: title, contents 未入力で送信するとエラーが表示される（zodを使う）
   - Read
     - getAll なのか search なのか getById なのか意識したメソッドを作る。
     - DB操作は1回（N+1）
+    - response には author.password を含めないように配慮
+    - UI: authorも表示される
   - Update
+    - response には author.password を含めないように配慮
     - authChack忘れずに
     - 自分の記事だけ更新できる
     - updatedAt はISO形式で入れる
     - DB操作は1回（N+1）
+    - UI: title, contents 未入力で送信するとエラーが表示される（zodを使う）
   - Delete
     - authChack忘れずに
     - 自分の記事だけ削除できる
+    - 物理削除でいい
+      - 論理削除するぐらいなら削除済み記事tableを用意する
     - DB操作は1回（N+1）
+  - 検索
+    - フリーワード検索でいい
+    - 全体の件数表示。
+    - 検索結果は5件ずつ、ページネーション付きで表示する。
+    - ページネーションは [1][2][3] のような方式。
+      - [前へ][次へ]の方式ではない
 
-## リファクタ
+## レビュー観点
+
+- DBに日時が入る時はISO形式になっているか？
 
 # 初期構築が終わったら
 

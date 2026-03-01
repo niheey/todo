@@ -47,6 +47,9 @@ pnpm add server-only
 
 インストール後、DB操作するファイルには `import 'server-only';` をつけて不用意なimportをさせない。
 
+参考）
+page(何も書かない) → Component（'use client'を書いても良い） → Server Action(常に'use server') → server-only
+
 ## node周りの設定
 
 .node-version / .nvmrc を使ったバージョンの固定（要検討）
@@ -119,14 +122,14 @@ https://github.com/niheey/todo/blob/main/src/global.css
   - [ ] ログイン時、未ログイン時にmiddlewareでの制御はできている。
   - [ ] キャッシュの更新: revalidatePath を使って、更新後に最新のデータを取得し直す設定になっている。
 - server only, use server, use client, が適切に記載されていること。
-  - [ ] app/\*/page.tsx には 'use client' がついていないこと。
-    - 基本は Server Component にし、動きが必要なパーツだけを components/ から呼び出すのが正解。
-  - [ ] component の場合、直接 DB や外部 API（秘密鍵が必要なもの）を叩いていないこと。
-    - それは Server Actions 経由で行うべき。
-    - 厳密には違うがルールが複雑になるので、Server Actions を経由するルールを徹底した方が良さそう（要検討）
-  - [ ] Server Actions のファイルに `'use server'` が記載されていること。authCheck、バリデーションがあること。
-    - Server Action は実質「公開 API エンドポイント」と同じなので、認証チェックは必須です。
-  - [ ] DB操作を行う関数は `import 'server-only';` が記載されたファイルに書き出されていること。
+  - [ ] app/\*/page.tsx には `'use client'` がついていないこと。
+    - 基本は Server Component にし、動きが必要なパーツだけを components/ から呼び出す。
+  - [ ] Client Component 内で直接 DB や秘密鍵が必要な外部 API を叩いていないこと。
+    - データの更新・取得に関わらず、これらは Server Actions 経由に統一する（ルール簡略化のため）。
+  - [ ] Server Action は独立したファイル（actions.ts等）に定義され、先頭に `'use server'` があること。
+    - 内部に `authCheck`、Zod 等によるバリデーションが含まれているか？（公開APIと同等に扱う）。
+  - [ ] DB操作・秘密鍵を扱う関数は、先頭に `import 'server-only';` があるファイルに隔離されているか？
+    - 窓口（Action）と、核（DB操作）を分離する。
 
 # 初期構築が終わったら
 

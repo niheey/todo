@@ -42,3 +42,21 @@ yarn-error.log*
 *.db-journal
 *.db-shm
 *.db-wal
+
+# --- TypeScript ---
+*.tsbuildinfo
+
+# --- VS Code ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+# ↑ プロジェクト共有の設定（黄金設定）以外は無視
+
+# --- Playwright / Cypress (将来テストを入れるなら) ---
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache
+
+# --- OS generated files ---
+Thumbs.db

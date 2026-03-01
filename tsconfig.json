@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* ターゲットとモジュール設定 */
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler", // Next.jsやViteならBundler、Node.jsならNodeNext
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "preserve", // Next.jsの場合preserve。HonoやReactなら "react-jsx"
+
+    /* 厳格な型チェック (必須！) */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+
+    /* 互換性と便利設定 */
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true, // node_modulesの型チェックをスキップ（これはOK！）
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+
+    /* 出力設定 */
+    "noEmit": true, // 基本は型チェックのみ。ビルドはNext.jsやViteが行う
+    "incremental": true, // コンパイルを高速化
+
+    /* パス補完（@/ でインポートしたい場合） */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*", ".next/types/**/*.ts", "next-env.d.ts"], // チェック対象
+  "exclude": ["node_modules", "dist"]
+}

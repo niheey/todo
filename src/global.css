@@ -3,3 +3,72 @@ body {
   overflow-wrap: anywhere;
   word-break: break-all;
 }
+
+/* 1. リセット & ボックスモデルの統一 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* パディングを含めたサイズ計算にする */
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. 基本のフォントとスクロール設定 */
+html {
+  /* スクロールバーが出ても画面が横揺れしないようにする */
+  scrollbar-gutter: stable;
+  /* スマホでのテキストサイズ自動調整を防止 */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased; /* 文字をクッキリさせる */
+  min-height: 100vh; /* 常に画面いっぱいの高さを確保 */
+  text-rendering: optimizeSpeed;
+}
+
+/* 3. 画像の「突き破り」と「歪み」防止 */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%; /* 親要素を超えない */
+  height: auto; /* アスペクト比を維持 */
+}
+
+/* 4. 【最重要】半角英数の突き破り防止 (Table/Flex/Grid対応) */
+table {
+  table-layout: fixed; /* 列の幅を強制固定（中身に引きずられない） */
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* 5. フォーム要素の使い勝手向上 */
+input,
+button,
+textarea,
+select {
+  font: inherit; /* 親のフォントを継承（これがないとダサいデフォルトになる） */
+}
+
+/* スマホでinputにフォーカスした時の勝手なズームを防止 (16px未満だとズームされるため) */
+@media screen and (max-width: 768px) {
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* 6. アクセシビリティ：フォーカス時の見た目を整える */
+:focus-visible {
+  outline: 2px solid #3b82f6; /* 独自のフォーカスリング（お好みで） */
+  outline-offset: 2px;
+}
+
+/* 7. HTML5の隠し属性を確実に機能させる */
+[hidden] {
+  display: none !important;
+}

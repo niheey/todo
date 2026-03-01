@@ -8,6 +8,9 @@ packageManager の固定と、必要scriptの登録
 {
   "packageManager": "pnpm@9.x.x",
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit"

@@ -33,11 +33,11 @@ pnpm add -D prettier eslint-config-prettier @eslint/js @next/eslint-plugin-next 
 - tsconfig.json を以下に設定
   - https://github.com/niheey/todo/blob/main/tsconfig.json
 - .gitignore の設定
-  - AIに聞く
+  - https://github.com/niheey/todo/blob/main/.gitignore
 - .vscode/settings.json の設定
   - https://github.com/niheey/todo/blob/main/.vscode/settings.json
 - next.config.js の設定
-  - reactStrictMode: true の確認。
+  - https://github.com/niheey/todo/blob/main/next.config.mjs
 
 ## node周りの設定
 

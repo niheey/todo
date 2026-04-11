@@ -5,33 +5,32 @@
     /* ターゲットとモジュール設定 */
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "Bundler", // Next.jsやViteならBundler、Node.jsならNodeNext
-    "lib": [
-      "DOM",
-      "DOM.Iterable",
-      "ESNext"
-    ],
-    "jsx": "react-jsx", // Next.jsの場合preserve。HonoやReactなら "react-jsx"
-    /* 厳格な型チェック (必須！) */
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "jsx": "preserve", // Next.jsでは必須
+
+    /* 厳格な型チェック */
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
+    "noFallthroughCasesInSwitch": true,
+
     /* 互換性と便利設定 */
     "allowJs": true,
     "checkJs": false,
-    "skipLibCheck": true, // node_modulesの型チェックをスキップ（これはOK！）
+    "skipLibCheck": true,
     "esModuleInterop": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
+
     /* 出力設定 */
-    "noEmit": true, // 基本は型チェックのみ。ビルドはNext.jsやViteが行う
-    "incremental": true, // コンパイルを高速化
-    /* パス補完（@/ でインポートしたい場合） */
+    "noEmit": true,
+    "incremental": true,
+
+    /* パス補完 */
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     },
     "plugins": [
       {
@@ -40,13 +39,10 @@
     ]
   },
   "include": [
-    "src/**/*",
-    ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next/dev/types/**/*.ts"
-  ], // チェック対象
-  "exclude": [
-    "node_modules",
-    "dist"
-  ]
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts" // App Routerの型安全ルート用
+  ],
+  "exclude": ["node_modules", "dist", ".next"] // .nextフォルダ自体は除外
 }

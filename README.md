@@ -63,6 +63,13 @@ https://github.com/niheey/todo/blob/main/src/global.css
 
 - 半角英数がtableを突き破るのを防ぐ
 
+## 要件
+
+- ログイン機能つきブログ
+- DBは `users` と `posts` のtableを持つ。
+- `users` は id(自動採番), name(必須), email(必須), password(必須),createdAt(自動補完、toISOString)
+- `posts` は id(自動採番), title(必須), content(必須), authorId(必須), createdAt(自動補完、toISOString), updatedAt(自動補完、toISOString),
+
 ## ログイン & CRAD & 検索 & ページネーション のお手本実装をする
 
 ログイン機能付きブログを作る。
